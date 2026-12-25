@@ -75,9 +75,9 @@ app.get('/', (req, res) => {
     <tbody>
       <tr><td>GET</td><td><code>/api/v1/jobs</code></td><td>List the authenticated user's jobs.</td></tr>
       <tr><td>POST</td><td><code>/api/v1/jobs</code></td><td>Create a job. JSON body: <code>company</code>, <code>position</code>, optional <code>status</code>.</td></tr>
-      <tr><td>GET</td><td><code>/api/v1/jobs/:id</code></td><td>Scaffolded route; handler not implemented yet.</td></tr>
-      <tr><td>PATCH</td><td><code>/api/v1/jobs/:id</code></td><td>Scaffolded route; handler not implemented yet.</td></tr>
-      <tr><td>DELETE</td><td><code>/api/v1/jobs/:id</code></td><td>Scaffolded route; handler not implemented yet.</td></tr>
+      <tr><td>GET</td><td><code>/api/v1/jobs/:id</code></td><td>Get one of the authenticated user's jobs by id.</td></tr>
+      <tr><td>PATCH</td><td><code>/api/v1/jobs/:id</code></td><td>Update one of the authenticated user's jobs. JSON body: fields to update, such as <code>company</code>, <code>position</code>, or <code>status</code>.</td></tr>
+      <tr><td>DELETE</td><td><code>/api/v1/jobs/:id</code></td><td>Delete one of the authenticated user's jobs by id.</td></tr>
     </tbody>
   </table>
 
