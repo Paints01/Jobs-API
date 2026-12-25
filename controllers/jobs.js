@@ -30,7 +30,7 @@ const updateJob = async (req,res)=>{
     if(company === ``||position === ``){
         throw new BadRequestError('Company or Positions fields cannot be empty');
     }
-    const job = await Job.findByIdAndUpdate({_id:jobId,createdBy:userId},req.body,{new:true, runValidators:true})
+    const job = await Job.findOneAndUpdate({_id:jobId,createdBy:userId},req.body,{returnDocument:'after', runValidators:true})
         
     if(!job){
         throw new NotFoundError(`No job found wiht id ${jobId}`);
@@ -40,10 +40,10 @@ const updateJob = async (req,res)=>{
 
 const deleteJob = async (req,res)=>{
     const {user:{userId},params:{id:jobId}} = req;
-    const job = await Job.findByIdAndDelete({
+    const job = await Job.findOneAndDelete({
         _id:jobId,
         createdBy:userId,
-    })
+    },{returnDocument:'after', runValidators:true})
     if(!job){
         throw new NotFoundError(`No job found wiht id ${jobId}`);
     }
